@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '@dronai/ui-kit'
 import { MissionLibraryList } from '@/features/mission-library/components/mission-library-list'
 import { MissionLibraryDetailPanel } from '@/features/mission-library/components/mission-library-detail-panel'
 

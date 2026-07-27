@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@dronai/ui-kit': path.resolve(__dirname, '../packages/ui-kit/src'),
     },
   },
   build: {

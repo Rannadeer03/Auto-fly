@@ -1,6 +1,6 @@
 import { UploadCloud, Trash2, CheckCircle2, AlertCircle } from 'lucide-react'
-import { Panel } from '@/components/ui/panel'
-import { Button } from '@/components/ui/button'
+import { Panel } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
 import { useMissionDraftStore } from '@/store/mission-draft-store'
 import { useUiStore } from '@/store/ui-store'
 import { useUploadMission, useClearMission } from '@/features/mission-execution/hooks/use-upload-mission'

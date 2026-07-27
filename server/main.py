@@ -101,11 +101,19 @@ async def lifespan(app: FastAPI):
     watchdog_stop = threading.Event()
     mission_watchdog.start(watchdog_stop)
 
+    # Cloud platform pairing (optional, off by default — see
+    # server/cloud_agent/ and docs/ARCHITECTURE.md §3). A no-op unless
+    # CLOUD_AGENT_ENABLED=true, so this never affects a Pi that isn't paired.
+    import cloud_agent
+    cloud_agent_stop = threading.Event()
+    cloud_agent.start(cloud_agent_stop)
+
     yield
 
     logger.info("DronAI server shutting down.")
     supervisor_stop.set()
     watchdog_stop.set()
+    cloud_agent_stop.set()
 
     # End any active mission session cleanly (stops recording, writes files).
     from services.mission_runner import mission_runner

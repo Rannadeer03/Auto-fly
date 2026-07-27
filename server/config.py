@@ -255,6 +255,53 @@ class Settings:
     DEFAULT_BATTERY_CAPACITY_MAH: float = 16000.0
     CRUISE_CURRENT_AMPS: float = 20.0
 
+    # ── Cloud platform sync (optional, off by default) ─────────────────────────
+    # Pairs this Pi to a DronAI cloud organization (see server/cloud_agent/ and
+    # docs/ARCHITECTURE.md §3) so the SaaS dashboard can monitor/command this
+    # drone when the user isn't on its LAN. Disabled by default — everything
+    # in server/ works exactly as before with no cloud project configured at
+    # all; this section only matters once a Pi is explicitly paired.
+    CLOUD_AGENT_ENABLED: bool = _env_bool("CLOUD_AGENT_ENABLED", False)
+    # Same values as the cloud app's NEXT_PUBLIC_SUPABASE_URL/_ANON_KEY —
+    # public by design, used to call Supabase's Auth (GoTrue) and PostgREST
+    # REST APIs directly (no supabase-py/postgrest-py dependency — plain
+    # `requests`, matching this codebase's existing style).
+    CLOUD_SUPABASE_URL: str = os.environ.get("CLOUD_SUPABASE_URL", "")
+    CLOUD_SUPABASE_ANON_KEY: str = os.environ.get("CLOUD_SUPABASE_ANON_KEY", "")
+    CLOUD_ORG_ID: str = os.environ.get("CLOUD_ORG_ID", "")
+    CLOUD_DRONE_ID: str = os.environ.get("CLOUD_DRONE_ID", "")
+    # This drone's own Supabase Auth credentials, minted by the
+    # register-drone Edge Function at registration time and pasted into this
+    # Pi's .env. Only needed until the first successful sign-in — see
+    # cloud_agent/device_auth.py's cached-refresh-token path after that.
+    CLOUD_DEVICE_EMAIL: str = os.environ.get("CLOUD_DEVICE_EMAIL", "")
+    CLOUD_DEVICE_PASSWORD: str = os.environ.get("CLOUD_DEVICE_PASSWORD", "")
+    CLOUD_DEVICE_CREDENTIALS_PATH: Path = Path(
+        os.environ.get(
+            "CLOUD_DEVICE_CREDENTIALS_PATH", str(BASE_DIR / "cloud_agent" / ".device_credentials.json")
+        )
+    )
+    # Throttled — never per-MAVLink-tick — see Risk #2 in the architecture
+    # plan (Postgres write costs at telemetry rates, at fleet scale).
+    CLOUD_TELEMETRY_MIRROR_INTERVAL_S: float = float(
+        os.environ.get("CLOUD_TELEMETRY_MIRROR_INTERVAL_S", "15.0")
+    )
+    CLOUD_COMMAND_POLL_RETRY_S: float = float(os.environ.get("CLOUD_COMMAND_POLL_RETRY_S", "10.0"))
+    # Safety allowlist for the cloud-relay command path (see
+    # docs/ARCHITECTURE.md §3): polling round-trip latency (~10s, this
+    # poll interval) is not appropriate for arm/takeoff/land/emergency-stop —
+    # those must go through the direct-LAN API instead. This defaults to a
+    # conservative set (rtl/pause/resume only); anything not listed here is
+    # reported back as failed with an explanation rather than executed.
+    # Deliberately a judgment call, not a settled one — revisit before relying
+    # on it operationally.
+    CLOUD_RELAY_ALLOWED_COMMAND_TYPES: frozenset = frozenset(
+        os.environ.get("CLOUD_RELAY_ALLOWED_COMMAND_TYPES", "rtl,pause,resume").split(",")
+    )
+    # Edge-triggered (fires once when crossing below this, not on every
+    # mirror cycle while still low) — see telemetry_mirror.py.
+    CLOUD_LOW_BATTERY_NOTIFY_PERCENT: int = int(os.environ.get("CLOUD_LOW_BATTERY_NOTIFY_PERCENT", "20"))
+
 settings = Settings()
 
 

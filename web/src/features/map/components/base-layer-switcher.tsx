@@ -4,7 +4,7 @@ import { useMapInstance } from '@/features/map/map-context'
 import { useUiStore } from '@/store/ui-store'
 import { ALL_BASE_LAYER_IDS, BASE_LAYER_LABELS, BASE_LAYER_VISIBLE_LAYERS } from '@/constants/map'
 import type { BaseLayerId } from '@/constants/map'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 const LAYER_ORDER: BaseLayerId[] = ['satellite', 'hybrid', 'street']
 

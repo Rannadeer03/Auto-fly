@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { Copy, Download, Pencil, Trash2, UploadCloud, X } from 'lucide-react'
-import { Panel, PanelBody, PanelHeader, PanelTitle } from '@/components/ui/panel'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Input, Textarea } from '@/components/ui/input'
-import { StatTile } from '@/components/ui/stat-tile'
+import { Panel, PanelBody, PanelHeader, PanelTitle } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
+import { Badge } from '@dronai/ui-kit'
+import { Input, Textarea } from '@dronai/ui-kit'
+import { StatTile } from '@dronai/ui-kit'
 import { ConfirmDialog } from '@/components/feedback/confirm-dialog'
 import {
   useDeleteLibraryEntry,

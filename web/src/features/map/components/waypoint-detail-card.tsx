@@ -1,5 +1,5 @@
 import { X, Camera } from 'lucide-react'
-import { Panel } from '@/components/ui/panel'
+import { Panel } from '@dronai/ui-kit'
 import { useMissionDraftStore } from '@/store/mission-draft-store'
 import { useUiStore } from '@/store/ui-store'
 import { formatCoord } from '@/utils/format'

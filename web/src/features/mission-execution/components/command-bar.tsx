@@ -11,7 +11,7 @@ import {
   Plug,
   PlugZap,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@dronai/ui-kit'
 import { ConfirmDialog } from '@/components/feedback/confirm-dialog'
 import { useTelemetry } from '@/hooks/use-telemetry'
 import {

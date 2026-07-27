@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Camera, CameraOff, Circle, Square, ImageOff } from 'lucide-react'
-import { Panel, PanelBody, PanelHeader, PanelTitle } from '@/components/ui/panel'
-import { StatTile } from '@/components/ui/stat-tile'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import { Panel, PanelBody, PanelHeader, PanelTitle } from '@dronai/ui-kit'
+import { StatTile } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
+import { Badge } from '@dronai/ui-kit'
 import { useCameraStatus, useCapturePhoto, useToggleRecording } from '@/features/camera/hooks/use-camera'
 import { captureFileUrl } from '@/services/camera-service'
 

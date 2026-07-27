@@ -3,7 +3,7 @@ import { LocateFixed, Crosshair } from 'lucide-react'
 import { useMapInstance } from '@/features/map/map-context'
 import { useGeolocationStore } from '@/store/geolocation-store'
 import { useTelemetry } from '@/hooks/use-telemetry'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 /** "Center on My Location" / "Center on Drone" — pure map.flyTo calls, never
  * triggered automatically, so they never fight with manual panning. */

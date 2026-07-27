@@ -21,7 +21,7 @@ import { useGenerateManualMission } from '@/features/manual-mission/hooks/use-ge
 import { UploadMissionBar } from '@/features/mission-execution/components/upload-mission-bar'
 import { useMissionDraftStore } from '@/store/mission-draft-store'
 import { useUiStore, type MissionMode } from '@/store/ui-store'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 /**
  * The mission-planning surface — map fills the viewport, panels float on

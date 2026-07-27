@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
 
 # macOS
 .DS_Store
@@ -23,6 +24,11 @@ server/mission_library/*
 # committed.
 server/deploy/certs/
 
+# Node (cloud/, packages/*) — web/ has its own .gitignore for its node_modules
+node_modules/
+packages/*/node_modules
+.next/
+
 # IDE / local settings
 .claude/
 .idea/
@@ -30,3 +36,4 @@ server/deploy/certs/
 
 # local configuration overrides
 server/.env
+.vercel

@@ -13,8 +13,8 @@ import {
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useUiStore, type SidebarSection } from '@/store/ui-store'
-import { cn } from '@/utils/cn'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@dronai/ui-kit'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@dronai/ui-kit'
 
 const NAV_ITEMS: { id: SidebarSection; label: string; icon: typeof Map }[] = [
   { id: 'mission', label: 'Mission', icon: Map },

@@ -1,5 +1,5 @@
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
 
 interface ConfirmDialogProps {
   open: boolean

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trash2, Pause, Play } from 'lucide-react'
-import { Panel, PanelBody, PanelHeader, PanelTitle } from '@/components/ui/panel'
-import { Button } from '@/components/ui/button'
+import { Panel, PanelBody, PanelHeader, PanelTitle } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
 import { useClearLogs, useLogs } from '@/features/logs/hooks/use-logs'
 import type { LogEntry } from '@/types/system'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 function levelTone(level: string): string {
   if (level === 'ERROR' || level === 'CRITICAL') return 'text-danger-500'

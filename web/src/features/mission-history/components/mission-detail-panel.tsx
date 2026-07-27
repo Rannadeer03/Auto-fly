@@ -1,15 +1,15 @@
 import { useState, type ReactNode } from 'react'
 import { Download, Trash2, ScrollText, X, MapPin, Compass, Gauge, Satellite } from 'lucide-react'
-import { Panel, PanelBody, PanelHeader, PanelTitle } from '@/components/ui/panel'
-import { Button } from '@/components/ui/button'
-import { StatTile } from '@/components/ui/stat-tile'
+import { Panel, PanelBody, PanelHeader, PanelTitle } from '@dronai/ui-kit'
+import { Button } from '@dronai/ui-kit'
+import { StatTile } from '@dronai/ui-kit'
 import { ConfirmDialog } from '@/components/feedback/confirm-dialog'
 import { MissionReplayMap } from '@/features/mission-history/components/mission-replay-map'
 import { useMissionDetail, useMissionLog, useDeleteMission } from '@/features/mission-history/hooks/use-missions'
 import { missionDownloadUrl, missionImageUrl, missionThumbnailUrl } from '@/services/mission-history-service'
 import { formatBytes, formatDistance, formatTimestamp } from '@/utils/format'
 import type { ImageMetadata } from '@/types/mission-history'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 interface MissionDetailPanelProps {
   name: string

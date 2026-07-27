@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 import { Battery, BatteryWarning, Satellite, Signal, SignalHigh, SignalLow } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@dronai/ui-kit'
 import { CommandBar } from '@/features/mission-execution/components/command-bar'
 import { useTelemetry } from '@/hooks/use-telemetry'
 import { useConnectionStatus } from '@/hooks/use-connection-status'
 import { FLIGHT_MODE_LABELS } from '@/constants/mavlink'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 export function TopStatusBar() {
   const { data: t } = useTelemetry()

@@ -1,0 +1,19 @@
+{
+  "name": "@dronai/map-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared MapLibre GL + terra-draw polygon boundary editor, consumed by cloud/ for both Agriculture fields and Aquaculture ponds. Modeled on web/'s mission-map.tsx + farm-draw-tool.tsx patterns (not shared code — those are mission-planning-specific with drone markers/waypoint editing; this is deliberately just 'draw and edit one polygon boundary').",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.24.0",
+    "terra-draw": "^1.31.2",
+    "terra-draw-maplibre-gl-adapter": "^1.4.1",
+    "lucide-react": "^0.469.0"
+  }
+}

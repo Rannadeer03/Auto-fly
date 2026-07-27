@@ -12,3 +12,9 @@ pyserial>=3.5
 opencv-python-headless>=4.9
 numpy>=1.26
 piexif>=1.1.3
+
+# Cloud platform sync (optional — only imported if CLOUD_AGENT_ENABLED=true,
+# see server/cloud_agent/ and docs/ARCHITECTURE.md §3). Talks to Supabase's
+# Auth/PostgREST REST APIs directly via plain requests — no
+# supabase-py/postgrest-py/grpc dependency chain needed.
+requests>=2.31

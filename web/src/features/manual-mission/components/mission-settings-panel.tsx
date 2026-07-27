@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Panel, PanelBody, PanelHeader, PanelTitle } from '@/components/ui/panel'
-import { Input, Textarea } from '@/components/ui/input'
+import { Panel, PanelBody, PanelHeader, PanelTitle } from '@dronai/ui-kit'
+import { Input, Textarea } from '@dronai/ui-kit'
 import { useMissionDraftStore, type FlightParams } from '@/store/mission-draft-store'
 
 /** Manual Mission Mode's counterpart to FlightParametersPanel — global

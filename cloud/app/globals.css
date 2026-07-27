@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/*
+ * DronAI cloud platform — shared design tokens.
+ *
+ * Same token *names* as web/src/styles/globals.css (Vayuraksha edge console)
+ * so @dronai/ui-kit components render identically in structure everywhere —
+ * only the values differ, which is how "shared components, different brand
+ * identity per product" is achieved without forking the components.
+ *
+ * Three layers:
+ *  - :root      → neutral "platform" identity for shared/account screens
+ *                 (marketing, auth, choose-product, organizations, drones,
+ *                 settings, notifications, support) — deliberately not
+ *                 green or blue, so it reads as neither vertical.
+ *  - .theme-agriculture → Agriculture dashboard override (Phase 2)
+ *  - .theme-aquaculture → Aquaculture dashboard override (Phase 3)
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --color-canvas: #0a0a0f;
+  --color-surface: #101017;
+  --color-surface-2: #16161f;
+  --color-surface-3: #1e1e2a;
+  --color-border: #27273580;
+  --color-border-strong: #35354780;
+
+  --color-text-primary: #f2f2f7;
+  --color-text-secondary: #a3a3b3;
+  --color-text-tertiary: #64647a;
+
+  /* Platform accent — violet, distinct from Agriculture green / Aquaculture teal */
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+  --color-accent-glow: #8b5cf633;
+
+  --color-success-500: #34d399;
+  --color-warning-500: #fbbf24;
+  --color-danger-500: #f87171;
+  --color-danger-600: #dc2626;
+  --color-info-500: #60a5fa;
+
+  --radius-panel: 14px;
+  --radius-control: 8px;
+}
+
+.theme-agriculture {
+  --color-accent-400: #6ee7b7;
+  --color-accent-500: #22c55e;
+  --color-accent-600: #16a34a;
+  --color-accent-glow: #22c55e33;
+}
+
+.theme-aquaculture {
+  --color-accent-400: #67e8f9;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0e7490;
+  --color-accent-glow: #06b6d433;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background-color: var(--color-accent-glow);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  /* Required by @dronai/ui-kit's <Panel> — kept in sync with
+     web/src/styles/globals.css's definition since ui-kit ships the class
+     name, not the rule, and each app supplies its own token values. */
+  .glass-panel {
+    background-color: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--color-border);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

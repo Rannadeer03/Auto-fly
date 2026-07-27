@@ -148,6 +148,17 @@ missions/<Mission_Name>_<timestamp>/
 | GET | `/missions-data/…` | Static mission outputs (photos, video, JSON) |
 | GET/DELETE | `/logs` | Application logs |
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Covers the camera-intelligence pipeline (`tests/camera_intelligence/`) — no
+camera hardware or MAVLink link needed, `camera_service`/`drone_state` are
+stubbed. CI (`.github/workflows/ci.yml`) runs this on every push.
+
 ## Configuration — all in `config.py`
 
 Nothing is hardcoded. Values resolve in priority order: **process

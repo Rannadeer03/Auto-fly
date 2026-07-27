@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Search, Video, Camera, HardDrive, Radio } from 'lucide-react'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
+import { Input } from '@dronai/ui-kit'
+import { Badge } from '@dronai/ui-kit'
 import { useMissionList } from '@/features/mission-history/hooks/use-missions'
 import { formatBytes, formatTimestamp } from '@/utils/format'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 interface MissionListProps {
   selected: string | null

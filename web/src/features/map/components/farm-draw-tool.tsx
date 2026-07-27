@@ -10,7 +10,7 @@ import type { Polygon } from 'geojson'
 import { Pentagon, RectangleHorizontal, MousePointer2, Trash2 } from 'lucide-react'
 import { useMapInstance } from '@/features/map/map-context'
 import { useMissionDraftStore, type LngLat } from '@/store/mission-draft-store'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 type DrawTool = 'select' | 'rectangle' | 'polygon'
 

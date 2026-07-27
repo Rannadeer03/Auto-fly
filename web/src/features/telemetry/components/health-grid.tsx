@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react'
 import type { HealthData } from '@/types/telemetry'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 const LABELS: Record<keyof HealthData, string> = {
   ekf_ok: 'EKF',

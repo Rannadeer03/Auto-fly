@@ -2,7 +2,7 @@ import { Gauge, Undo2 } from 'lucide-react'
 import { useMissionDraftStore } from '@/store/mission-draft-store'
 import { useUiStore } from '@/store/ui-store'
 import type { ChangeSpeedItem, RtlItem } from '@/types/mission-items'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 /** RTL and Change Speed items have no map position (see mission-items.ts's
  * hasPosition), so there's no marker to click to reselect/edit/delete them

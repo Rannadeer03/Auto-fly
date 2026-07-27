@@ -4,7 +4,7 @@ import { useMapInstance } from '@/features/map/map-context'
 import { useMissionDraftStore } from '@/store/mission-draft-store'
 import { useUiStore } from '@/store/ui-store'
 import { isClickSuppressed } from '@/features/manual-mission/drag-suppression'
-import { cn } from '@/utils/cn'
+import { cn } from '@dronai/ui-kit'
 
 // The four positional tools wait for a map click before placing anything;
 // 'rtl' and 'change_speed' have no map location (see mission-items.ts's

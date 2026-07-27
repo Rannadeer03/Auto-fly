@@ -11,7 +11,9 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@dronai/ui-kit": ["../packages/ui-kit/src/index.ts"],
+      "@dronai/ui-kit/*": ["../packages/ui-kit/src/*"]
     },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

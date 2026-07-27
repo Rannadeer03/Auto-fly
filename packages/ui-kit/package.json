@@ -1,0 +1,25 @@
+{
+  "name": "@dronai/ui-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared Radix+cva UI primitives, consumed via path alias by web/ and cloud/. Product-specific colors/theming stay in each consuming app's own Tailwind theme (@theme) — this package only ships structure/variants, never brand colors.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "@radix-ui/react-dialog": "^1.1.18",
+    "@radix-ui/react-select": "^2.3.2",
+    "@radix-ui/react-slider": "^1.4.2",
+    "@radix-ui/react-slot": "^1.3.0",
+    "@radix-ui/react-switch": "^1.3.2",
+    "@radix-ui/react-tooltip": "^1.2.11",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0"
+  }
+}

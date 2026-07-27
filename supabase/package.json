@@ -1,0 +1,12 @@
+{
+  "name": "@dronai/supabase-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "seed-drone": "node scripts/seed-drone.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.48.0"
+  }
+}
